@@ -1,4 +1,8 @@
 "use strict";
+/// Difference between let, const and var
+/// let (The new way) -> BlockScoped -> We can't redeclared but can be reassign new value
+/// const -> BlockScoped -> We can't neither redeclare nor reassign value
+/// var (The old way)-> FunctionScoped -> We can redeclare and reassign new value
 Object.defineProperty(exports, "__esModule", { value: true });
 var greeting = "Hello World";
 console.log(greeting);
@@ -8,7 +12,8 @@ var greets = "Hi";
 console.log(greets);
 var mynum = 6;
 var isLoggedIn = false;
-var hero;
+var hero; // without type -> any
+// let hero: string -> explicit string type
 function getHero() {
     return "thor";
 }
@@ -48,6 +53,7 @@ var language = "JavaScript";
 var language = "TypeScript"; //  Allowed
 var topic = "Scope";
 // let topic = "Block";  // Error: Identifier already declared
+topic = " sd";
 var framework = "Flutter";
 // framework = "React";  // Error: Cannot reassign const
 // Even though const can’t be reassigned, the contents of objects/arrays can still change.
@@ -57,3 +63,12 @@ console.log(student.name);
 var nums = [1, 2, 3];
 nums.push(4);
 console.log(nums);
+// functions
+function consoleError(errmsg) {
+    console.log(errmsg);
+}
+/// The 'never' type represents values whoch are never observed.
+/// In a return type, this means that the function throws an exception or 'terminates' execution of program
+function handleError(errmsg) {
+    throw new Error(errmsg);
+}
